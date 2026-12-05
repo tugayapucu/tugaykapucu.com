@@ -1000,7 +1000,7 @@ const PRINT_CSS = `@media print {
   #album-certificate, #album-certificate * { visibility: visible !important; }
   #album-certificate {
     position: fixed !important; left: 0; right: 0; top: 0; margin: 0 auto !important;
-    width: 24rem !important; max-width: none !important; zoom: 2.05;
+    width: 24rem !important; max-width: none !important; zoom: 1.55;
     box-shadow: none !important; transform: none !important; opacity: 1 !important;
     print-color-adjust: exact; -webkit-print-color-adjust: exact;
   }
