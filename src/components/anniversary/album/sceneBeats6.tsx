@@ -998,7 +998,12 @@ const PRINT_CSS = `@media print {
   @page { size: A4 landscape; margin: 12mm; }
   body * { visibility: hidden !important; }
   #album-certificate, #album-certificate * { visibility: visible !important; }
-  #album-certificate { position: fixed; left: 0; top: 0; width: 100%; box-shadow: none !important; transform: none !important; }
+  #album-certificate {
+    position: fixed !important; left: 0; right: 0; top: 0; margin: 0 auto !important;
+    width: 24rem !important; max-width: none !important; zoom: 2.05;
+    box-shadow: none !important; transform: none !important; opacity: 1 !important;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
 }`;
 
 export function CertificateBeat({ beat, cast, finished, onFinish }: BeatProps<"certificate">) {
@@ -1031,7 +1036,7 @@ export function CertificateBeat({ beat, cast, finished, onFinish }: BeatProps<"c
           ))}
         </div>
         <p className="mt-4 text-xs text-[#2b1e1b]/60">{beat.date}</p>
-        <span className="absolute -right-2 bottom-10 rotate-[-14deg] border-4 border-double border-[#c0392b] px-2 py-1 font-[family-name:var(--font-digits)] text-[10px] text-[#c0392b]">
+        <span className="absolute right-3 top-3 rotate-[12deg] border-4 border-double border-[#c0392b] px-2 py-1 font-[family-name:var(--font-digits)] text-[9px] text-[#c0392b]">
           {beat.stamp}
         </span>
       </motion.div>
