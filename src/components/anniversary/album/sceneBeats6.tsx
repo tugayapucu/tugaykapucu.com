@@ -990,3 +990,54 @@ export function PuzzleBeat({ beat, finished, onFinish, onSpeak }: BeatProps<"puz
     </div>
   );
 }
+
+// ---------------------------------------------------------------------------------------------
+
+/** Printing shows only the certificate, on a white page. */
+const PRINT_CSS = `@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body * { visibility: hidden !important; }
+  #album-certificate, #album-certificate * { visibility: visible !important; }
+  #album-certificate { position: fixed; left: 0; top: 0; width: 100%; box-shadow: none !important; transform: none !important; }
+}`;
+
+export function CertificateBeat({ beat, cast, finished, onFinish }: BeatProps<"certificate">) {
+  useFinishWhen(true, finished, onFinish, 1500);
+  return (
+    <div className="flex min-h-full flex-col items-center justify-center gap-4 py-4">
+      <style>{PRINT_CSS}</style>
+      <motion.div
+        id="album-certificate"
+        initial={{ opacity: 0, y: 20, rotate: -1 }}
+        animate={{ opacity: 1, y: 0, rotate: 0 }}
+        transition={{ duration: 0.7 }}
+        className="relative w-full max-w-sm border-[6px] border-double border-[#8a6b2f] bg-[#fffaf0] px-5 py-6 text-center text-[#2b1e1b] shadow-[6px_6px_0_rgba(0,0,0,0.35)]"
+      >
+        <p className="font-[family-name:var(--font-digits)] text-[10px] tracking-[0.3em] text-[#8a6b2f]">★ ★ ★</p>
+        <h3 className="mt-2 text-2xl leading-tight">{beat.title}</h3>
+        <p className="mt-3 text-[15px] leading-relaxed">{beat.text}</p>
+        <ul className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[12px] text-[#2b1e1b]/80">
+          {beat.facts.map((f) => (
+            <li key={f}>· {f}</li>
+          ))}
+        </ul>
+        <p className="mt-3 font-[family-name:var(--font-digits)] text-[9px] tracking-wider text-[#8a6b2f]">{beat.validity}</p>
+        <div className="mt-6 flex justify-around gap-4">
+          {beat.signers.map((id) => (
+            <div key={id} className="flex flex-col items-center">
+              <span className="h-8 w-28 border-b-2 border-[#2b1e1b]/60" />
+              <span className="mt-1 text-sm">{cast[id]?.name}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-xs text-[#2b1e1b]/60">{beat.date}</p>
+        <span className="absolute -right-2 bottom-10 rotate-[-14deg] border-4 border-double border-[#c0392b] px-2 py-1 font-[family-name:var(--font-digits)] text-[10px] text-[#c0392b]">
+          {beat.stamp}
+        </span>
+      </motion.div>
+      <button onClick={() => window.print()} className={`${BUTTON} bg-[#f4d27a]`}>
+        {beat.button}
+      </button>
+    </div>
+  );
+}

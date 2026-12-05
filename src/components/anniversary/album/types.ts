@@ -206,6 +206,8 @@ export type Beat =
   | { type: "photo"; photos: { src: string; caption?: string }[]; date: string; hint: string; button: string }
   /** A 3×3 photo puzzle: tap two pieces (or drag one onto another) to swap them; `src` is inlined like photos. */
   | { type: "puzzle"; src: string; caption?: string; date: string; hint: string; button: string }
+  /** A printable certificate (the Print button prints only the certificate). */
+  | { type: "certificate"; title: string; text: string; facts: string[]; validity: string; signers: CastId[]; date: string; stamp: string; button: string }
   | { type: "matches"; label: string; rounds: { label: string; win: boolean }[]; hint: string; button: string; done: string; lines?: Record<number, ChatMessage[]> };
 
 /** How a character reacts on stage ("love" makes everyone on stage happy, with hearts). */

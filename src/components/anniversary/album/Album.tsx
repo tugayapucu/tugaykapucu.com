@@ -20,7 +20,7 @@ import { KickBeat, LapsBeat, PocketBeat, SearchBeat, StatueBeat, TravelBeat } fr
 import { BusBeat, CandleBeat, CapsBeat, CinemaBeat, CounterBeat, EnvelopeBeat, PickerBeat, TearBeat } from "./sceneBeats3";
 import { LocateBeat, NailsBeat, OpticBeat, PinboardBeat, RankBeat, WiggleBubble } from "./sceneBeats4";
 import { ChoiceBeat, DozeBeat, PicnicBeat, SkateBeat, StampBeat, TicketsBeat } from "./sceneBeats5";
-import { CalendarBeat, CallBeat, ConcertBeat, DaysBeat, DialBeat, EyechartBeat, MatchesBeat, ParkBeat, PhotoBeat, PourBeat, PuzzleBeat, RecordBeat, SeaBeat } from "./sceneBeats6";
+import { CalendarBeat, CallBeat, CertificateBeat, ConcertBeat, DaysBeat, DialBeat, EyechartBeat, MatchesBeat, ParkBeat, PhotoBeat, PourBeat, PuzzleBeat, RecordBeat, SeaBeat } from "./sceneBeats6";
 import StickerArt from "./StickerArt";
 import type { Album as AlbumData, Beat, CastMember, Extra, Position, SceneId, StageAct } from "./types";
 
@@ -364,6 +364,8 @@ function BeatView(props: {
       return <PhotoBeat beat={beat} {...rest} />;
     case "puzzle":
       return <PuzzleBeat beat={beat} {...rest} />;
+    case "certificate":
+      return <CertificateBeat beat={beat} {...rest} />;
   }
 }
 
