@@ -1020,8 +1020,8 @@ export function CertificateBeat({ beat, cast, finished, onFinish }: BeatProps<"c
       >
         <p className="font-[family-name:var(--font-digits)] text-[10px] tracking-[0.3em] text-[#8a6b2f]">★ ★ ★</p>
         <h3 className="mt-2 text-2xl leading-tight">{beat.title}</h3>
-        <p className="mt-3 text-[15px] leading-relaxed">{beat.text}</p>
-        <ul className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[12px] text-[#2b1e1b]/80">
+        <p className="mt-3 font-serif text-[15px] leading-relaxed">{beat.text}</p>
+        <ul className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 font-serif text-[13px] italic text-[#2b1e1b]/80">
           {beat.facts.map((f) => (
             <li key={f}>· {f}</li>
           ))}
@@ -1031,11 +1031,11 @@ export function CertificateBeat({ beat, cast, finished, onFinish }: BeatProps<"c
           {beat.signers.map((id) => (
             <div key={id} className="flex flex-col items-center">
               <span className="h-8 w-28 border-b-2 border-[#2b1e1b]/60" />
-              <span className="mt-1 text-sm">{cast[id]?.name}</span>
+              <span className="mt-1 font-serif text-sm">{cast[id]?.name}</span>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-xs text-[#2b1e1b]/60">{beat.date}</p>
+        <p className="mt-4 font-serif text-xs text-[#2b1e1b]/60">{beat.date}</p>
         <span className="absolute right-3 top-3 rotate-[12deg] border-4 border-double border-[#c0392b] px-2 py-1 font-[family-name:var(--font-digits)] text-[9px] text-[#c0392b]">
           {beat.stamp}
         </span>
