@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useLogoEasterEgg } from "@/components/anniversary/LogoEasterEgg";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -16,6 +17,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [active, setActive] = useState("");
+  const { onTap: onLogoTap, layer: logoHearts } = useLogoEasterEgg();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -57,10 +59,14 @@ export default function Navbar() {
 
         {/* Logo */}
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="group flex cursor-pointer items-center gap-3"
+          onClick={() => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            onLogoTap();
+          }}
+          className="group relative flex cursor-pointer touch-manipulation select-none items-center gap-3"
           aria-label="Back to top"
         >
+          {logoHearts}
           <div className="overflow-hidden rounded-xl">
             <Image
               src="/TK_Logo.png"
